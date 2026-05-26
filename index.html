@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grafana Dashboard Compromise</title>
+  <style>
+    :root {
+      --text: #111827;
+      --muted: #4b5563;
+      --line: #b8c2cc;
+      --soft: #eef2f5;
+      --link: #0b5cab;
+      --bg: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #f7f8fa;
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .page {
+      width: min(1060px, calc(100% - 32px));
+      margin: 0 auto;
+      background: var(--bg);
+      min-height: 100vh;
+      padding: 22px 26px 42px;
+      border-top: 1px solid #d6dde4;
+      box-shadow: 0 0 0 1px #edf0f3;
+    }
+
+    .breadcrumb {
+      margin: 0 0 12px;
+      color: var(--link);
+      font-size: 11px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      line-height: 1.2;
+      font-weight: 700;
+    }
+
+    .summary {
+      max-width: 980px;
+      margin: 0 0 18px;
+      color: #1f2937;
+    }
+
+    .summary a,
+    .references a {
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    .summary a:hover,
+    .references a:hover {
+      text-decoration: underline;
+    }
+
+    .metadata {
+      width: 360px;
+      margin: 8px 0 22px;
+      border-collapse: collapse;
+    }
+
+    .metadata th,
+    .metadata td {
+      padding: 3px 8px 3px 0;
+      text-align: left;
+      vertical-align: top;
+      border: 0;
+      font-size: 12px;
+    }
+
+    .metadata th {
+      width: 120px;
+      color: #111827;
+      font-weight: 700;
+    }
+
+    h2 {
+      margin: 22px 0 8px;
+      font-size: 18px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0 0 20px;
+      border: 1px solid var(--line);
+    }
+
+    th,
+    td {
+      padding: 9px 10px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+      font-size: 12px;
+    }
+
+    th {
+      background: var(--soft);
+      font-weight: 700;
+    }
+
+    code {
+      padding: 1px 4px;
+      border-radius: 3px;
+      background: #f1f5f9;
+      color: #334155;
+      font-family: Consolas, Monaco, "Courier New", monospace;
+      font-size: 11px;
+    }
+
+    .domain {
+      white-space: nowrap;
+    }
+
+    .id {
+      width: 82px;
+      white-space: nowrap;
+    }
+
+    .name {
+      width: 178px;
+    }
+
+    .references {
+      margin: 18px 0 28px;
+      padding-left: 20px;
+      font-size: 12px;
+    }
+
+    .references li {
+      margin: 5px 0;
+    }
+
+    footer {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    @media (max-width: 720px) {
+      .page {
+        width: 100%;
+        padding: 18px 14px 34px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+
+      .metadata {
+        width: 100%;
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+        margin: 0 -2px 18px;
+      }
+
+      table {
+        min-width: 720px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <p class="breadcrumb">Home / Campaigns / Grafana Dashboard Compromise</p>
+
+    <h1>Grafana Dashboard Compromise</h1>
+
+    <p class="summary">
+      <strong>Grafana Dashboard Compromise</strong>는 Grafana CVE-2025-4123 XSS를 이용해 로그인 Victim의
+      Grafana 브라우저 세션 토큰에서 API 데이터를 수집한 뒤 구성 설정, 계정 정보, 내부 서비스 탐색으로 이어지는
+      공격 흐름을 모델링한 캠페인입니다. 임시 파일을 HTTP로 수집한 뒤 Mock Cloud Storage로 업로드하는
+      후속 단계까지 포함합니다.
+    </p>
+
+    <table class="metadata" aria-label="Campaign metadata">
+      <tbody>
+        <tr>
+          <th>ID:</th>
+          <td>SB-05</td>
+        </tr>
+        <tr>
+          <th>First Seen:</th>
+          <td>May 2026</td>
+        </tr>
+        <tr>
+          <th>Last Seen:</th>
+          <td>May 2026</td>
+        </tr>
+        <tr>
+          <th>Version:</th>
+          <td>0.2</td>
+        </tr>
+        <tr>
+          <th>Created:</th>
+          <td>02 May 2026</td>
+        </tr>
+        <tr>
+          <th>Last Modified:</th>
+          <td>02 May 2026</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Groups</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="id">ID</th>
+            <th class="name">Name</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>G-SB-05</td>
+            <td>YunFlow</td>
+            <td>API 기반 DUST Campaign C0040의 데이터 수집 및 유출 흐름에서 착안했으며, Grafana Dashboard Compromise 활동과 관련된 공격 그룹입니다.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Techniques Used</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="domain">Domain</th>
+            <th class="id">ID</th>
+            <th class="name">Name</th>
+            <th>Use</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Enterprise</td>
+            <td>T1119</td>
+            <td>Automated Collection</td>
+            <td>Grafana Dashboard Compromise는 S4에 JavaScript를 사용해 Victim에 연결된 Grafana 브라우저 세션에서 API를 자동 호출해 사용자, 데이터소스, 대시보드 및 태그를 수집합니다.</td>
+          </tr>
+          <tr>
+            <td>Enterprise</td>
+            <td>T1074.001</td>
+            <td>Data Staged: Local Data Staging</td>
+            <td>Grafana Dashboard Compromise는 S4에 수집된 Grafana API 응답을 Victim 로컬에 <code>grafana-origin-localStorage.php</code> payload로 저장해 staging합니다.</td>
+          </tr>
+          <tr>
+            <td>Enterprise</td>
+            <td>T1071.001</td>
+            <td>Application Layer Protocol: Web Protocols</td>
+            <td>Grafana Dashboard Compromise는 S4가 수집한 HTTP/HTTPS 요청을 <code>python -m http.server</code> 또는 HTTP POST로 수신하며 <code>/collect</code> 엔드포인트에 업로드합니다.</td>
+          </tr>
+          <tr>
+            <td>Enterprise</td>
+            <td>T1560.001</td>
+            <td>Archive Collected Data: Archive via Utility</td>
+            <td>Grafana Dashboard Compromise는 S4가 수집한 결과를 여러 파일로 저장하고 <code>grafana_api_collection_*.json</code> 파일을 zip 유틸리티로 압축해 <code>grafana_api_collection_archive.zip</code>을 생성합니다.</td>
+          </tr>
+          <tr>
+            <td>Enterprise</td>
+            <td>T1567.002</td>
+            <td>Exfiltration Over Web Service: Exfiltration to Cloud Storage</td>
+            <td>Grafana Dashboard Compromise는 S4가 수집한 압축된 아카이브를 HTTP PUT 요청으로 Mock Cloud/Drive/Cloud Storage 또는 업로드 API에 업로드합니다.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Software</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="id">ID</th>
+            <th class="name">Name</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>S-SB-011</td>
+            <td>Grafana</td>
+            <td>CVE-2025-4123 XSS에 취약한 버전이 본 모니터링 및 데이터소스 역할에 사용됩니다.</td>
+          </tr>
+          <tr>
+            <td>S-SB-012</td>
+            <td>ExploitPayloadFlag</td>
+            <td>공격자 서버가 제공한 조작된 frontend plugin manifest와 JavaScript payload입니다.</td>
+          </tr>
+          <tr>
+            <td>S-SB-013</td>
+            <td>Python HTTP Server</td>
+            <td><code>plugin.json</code>, <code>evil.js</code> 제공 및 <code>/collect</code> 엔드포인트에서 수신된 공격 데이터를 수집합니다.</td>
+          </tr>
+          <tr>
+            <td>S-SB-014</td>
+            <td>zip</td>
+            <td>공격자 서버가 저장한 Grafana API 수집 결과를 압축하는 데 사용된 유틸리티입니다.</td>
+          </tr>
+          <tr>
+            <td>S-SB-015</td>
+            <td>Mock Cloud Storage</td>
+            <td>OwnCloud와 같은 클라우드 저장소 업로드 흐름을 본 환경에서 에뮬레이션한 저장소입니다.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>References</h2>
+    <ol class="references">
+      <li>MITRE ATT&amp;CK, Campaign C0040 API41 DUST. <a href="https://attack.mitre.org/campaigns/C0040/" target="_blank" rel="noreferrer">https://attack.mitre.org/campaigns/C0040/</a></li>
+      <li>Grafana Security Advisory, CVE-2025-4123. <a href="https://grafana.com/security/security-advisories/cve-2025-4123/" target="_blank" rel="noreferrer">https://grafana.com/security/security-advisories/cve-2025-4123/</a></li>
+      <li>Spacestr Protocol local lab notes, Grafana XSS emulation environment, 2026-05-02.</li>
+    </ol>
+
+    <footer>
+      Spacestr Project. This page is not affiliated with MITRE ATT&amp;CK.
+    </footer>
+  </main>
+</body>
+</html>
